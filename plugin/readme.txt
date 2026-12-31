@@ -62,7 +62,6 @@ Transforma tu eCommerce con el plugin oficial de Transbank y dale a tus clientes
 = 1.15.0 =
 
 Esta versión no tiene cambios en el comportamiento de las funcionalidades de la API.
-¡Importante! Webpay Oneclick ahora se muestra en el checkout solo a clientes que hayan iniciado sesión.
 
 __Agrega:__
 
@@ -70,9 +69,9 @@ __Agrega:__
 
 __Actualiza:__
 
-* Se mejora la confirmación de pagos de Webpay Plus para evitar que un mismo pago se procese más de una vez cuando el retorno a la tienda se recibe repetido.
-* Se mejora el manejo de los pagos de Webpay Plus en los que se agota el tiempo del formulario.
-* Se refuerza la seguridad de la inscripción de tarjetas en Webpay Oneclick, validando que la tarjeta quede asociada al cliente que inició el proceso.
+* Se mejora la confirmación de pagos de Webpay Plus.
+* Se mejora el manejo de timeout en los pagos de Webpay Plus.
+* Se refuerza la seguridad de la inscripción de tarjetas en Webpay Oneclick.
 * Se guardan como medio de pago solo las tarjetas cuya inscripción fue aprobada.
 * Se mejora la detección de las inscripciones canceladas por el cliente en Webpay Oneclick.
 * Se mejoran los mensajes de error en las tiendas que usan el checkout clásico de WooCommerce.
@@ -221,7 +220,6 @@ Esta versión no tiene cambios en el comportamiento de las funcionalidades de la
 = 1.15.0 =
 
 Esta versión no tiene cambios en el comportamiento de las funcionalidades de la API.
-¡Importante! Webpay Oneclick ahora se muestra en el checkout solo a clientes que hayan iniciado sesión.
 
 __Agrega:__
 
@@ -229,9 +227,9 @@ __Agrega:__
 
 __Actualiza:__
 
-* Se mejora la confirmación de pagos de Webpay Plus para evitar que un mismo pago se procese más de una vez cuando el retorno a la tienda se recibe repetido.
-* Se mejora el manejo de los pagos de Webpay Plus en los que se agota el tiempo del formulario.
-* Se refuerza la seguridad de la inscripción de tarjetas en Webpay Oneclick, validando que la tarjeta quede asociada al cliente que inició el proceso.
+* Se mejora la confirmación de pagos de Webpay Plus.
+* Se mejora el manejo de timeout en los pagos de Webpay Plus.
+* Se refuerza la seguridad de la inscripción de tarjetas en Webpay Oneclick.
 * Se guardan como medio de pago solo las tarjetas cuya inscripción fue aprobada.
 * Se mejora la detección de las inscripciones canceladas por el cliente en Webpay Oneclick.
 * Se mejoran los mensajes de error en las tiendas que usan el checkout clásico de WooCommerce.
