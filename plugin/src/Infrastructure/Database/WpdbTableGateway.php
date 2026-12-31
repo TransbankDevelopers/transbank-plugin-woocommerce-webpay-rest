@@ -161,12 +161,29 @@ final class WpdbTableGateway
             $this->sanitizeData($where)
         );
 
-        if ($result === false) {
-            $errorMessage = $error ?? '';
-            $errorMessage .= $this->db->last_error;
+        $this->assertUpdateSucceeded($result, $error);
+    }
 
-            throw new DatabaseUpdateException($errorMessage);
-        }
+    /**
+     * Updates rows and returns the affected-row count.
+     *
+     * @param array<string,mixed> $where Where clause (Column => value).
+     * @param array<string,mixed> $data Column => value.
+     * @param string|null $error Custom error prefix.
+     * @return int Number of affected rows, including zero.
+     * @throws DatabaseUpdateException If update fails.
+     */
+    public function updateAndGetAffectedRows(array $where, array $data, ?string $error = null): int
+    {
+        $result = $this->db->update(
+            $this->table,
+            $this->sanitizeData($data),
+            $this->sanitizeData($where)
+        );
+
+        $this->assertUpdateSucceeded($result, $error);
+
+        return (int) $result;
     }
 
     /**
@@ -279,6 +296,24 @@ final class WpdbTableGateway
         }
 
         return $this->db->prepare($query, ...$this->castArgs($args));
+    }
+
+    /**
+     * Throws when the database reports a failed update.
+     *
+     * @param int|false $result Value returned by wpdb::update().
+     * @param string|null $error Custom error prefix.
+     *
+     * @throws DatabaseUpdateException If update failed.
+     */
+    private function assertUpdateSucceeded(int|false $result, ?string $error): void
+    {
+        if ($result === false) {
+            $errorMessage = $error ?? '';
+            $errorMessage .= $this->db->last_error;
+
+            throw new DatabaseUpdateException($errorMessage);
+        }
     }
 
     /**

@@ -1,12 +1,12 @@
 ############################
 # image with
-# WordPress 6.9.1
-# Woocomerce 10.5.2
-# Node 20.x
+# WordPress 7.0.0
+# Woocomerce 10.8.1
+# Node 22.x
 # Wordpress Cli lasted
 # Composer 2.9.2
 ############################
-FROM wordpress:6.9.1-php8.2-apache
+FROM wordpress:7.0.0-php8.2-apache
 
 ENV WORDPRESS_ROOT=/var/www/html
 ENV COMPOSER_VERSION=2.9.2
@@ -16,19 +16,50 @@ ENV TZ=America/Santiago
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
+    fonts-liberation \
     git \
     gnupg \
     less \
+    libasound2t64 \
+    libatk-bridge2.0-0t64 \
+    libatk1.0-0t64 \
+    libatspi2.0-0t64 \
+    libcairo2 \
+    libcups2t64 \
+    libdbus-1-3 \
+    libdrm2 \
+    libfontconfig1 \
+    libgbm1 \
+    libglib2.0-0t64 \
+    libgtk-3-0t64 \
     libjpeg-dev \
+    libnspr4 \
+    libnss3 \
+    libpango-1.0-0 \
     libpng-dev \
     libwebp-dev \
+    libx11-6 \
+    libx11-xcb1 \
+    libxcb1 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxext6 \
+    libxfixes3 \
+    libxkbcommon0 \
     libxml2-dev \
+    libxrandr2 \
+    libxshmfence1 \
+    libxss1 \
+    libxtst6 \
     libzip-dev \
     mariadb-client \
     netcat-openbsd \
     ssh \
     unzip \
     wget \
+    xauth \
+    xdg-utils \
+    xvfb \
     zip \
  && docker-php-ext-install soap \
  && rm -rf /var/lib/apt/lists/*
@@ -50,11 +81,16 @@ RUN printf '%s\n' \
 RUN echo "ServerName localhost" > /etc/apache2/conf-available/servername.conf \
  && a2enconf servername
 
-# Install node 20.x
-RUN curl --proto "=https" -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+# Install node 22.x without executing remote setup scripts
+RUN mkdir -p /etc/apt/keyrings \
+ && curl --proto "=https" -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
+    | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
+ && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_22.x nodistro main" \
+    > /etc/apt/sources.list.d/nodesource.list \
  && apt-get update \
- && apt-get install -y --no-install-recommends nodejs \
- && npm install --ignore-scripts -g npm@latest \
+ && apt-get install -y --no-install-recommends nodejs ripgrep \
+ && corepack enable \
+ && corepack prepare pnpm@11.5.2 --activate \
  && rm -rf /var/lib/apt/lists/*
 
 # Install composer 2.9.2
