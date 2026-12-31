@@ -2,7 +2,7 @@
 Contributors: TransbankDevelopers
 Tags: transbank, webpay_plus, webpay_oneclick
 Requires at least: 6.3
-Tested up to: 6.9.4
+Tested up to: 7.2
 Requires PHP: 8.2
 Stable tag: VERSION_REPLACE_HERE
 License: 3-Clause BSD License
