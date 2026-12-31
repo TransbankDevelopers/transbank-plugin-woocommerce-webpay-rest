@@ -155,7 +155,13 @@ final class WpdbTableGateway
      */
     public function update(array $where, array $data, ?string $error = null): void
     {
-        $this->updateAndGetAffectedRows($where, $data, $error);
+        $result = $this->db->update(
+            $this->table,
+            $this->sanitizeData($data),
+            $this->sanitizeData($where)
+        );
+
+        $this->assertUpdateSucceeded($result, $error);
     }
 
     /**
@@ -175,12 +181,7 @@ final class WpdbTableGateway
             $this->sanitizeData($where)
         );
 
-        if ($result === false) {
-            $errorMessage = $error ?? '';
-            $errorMessage .= $this->db->last_error;
-
-            throw new DatabaseUpdateException($errorMessage);
-        }
+        $this->assertUpdateSucceeded($result, $error);
 
         return (int) $result;
     }
@@ -295,6 +296,24 @@ final class WpdbTableGateway
         }
 
         return $this->db->prepare($query, ...$this->castArgs($args));
+    }
+
+    /**
+     * Throws when the database reports a failed update.
+     *
+     * @param int|false $result Value returned by wpdb::update().
+     * @param string|null $error Custom error prefix.
+     *
+     * @throws DatabaseUpdateException If update failed.
+     */
+    private function assertUpdateSucceeded(int|false $result, ?string $error): void
+    {
+        if ($result === false) {
+            $errorMessage = $error ?? '';
+            $errorMessage .= $this->db->last_error;
+
+            throw new DatabaseUpdateException($errorMessage);
+        }
     }
 
     /**
